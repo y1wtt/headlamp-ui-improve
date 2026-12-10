@@ -1,0 +1,144 @@
+/* Resource details also open in a panel outside <main>. */
+:is(#main, [role="complementary"]:has(dl.MuiGrid-container)) {
+  --hl-divider: color-mix(in srgb, currentColor 16%, transparent);
+  font-family: var(--hl-font);
+
+  :where(.MuiTypography-root, .MuiTableCell-root, .MuiInputBase-root, .MuiFormLabel-root,
+         .MuiChip-root, .MuiButton-root, .MuiTab-root, .recharts-text):not(pre, code) {
+    font-family: var(--hl-font);
+  }
+
+  :is(h1, h2, h3).MuiTypography-root {
+    font-weight: 580;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+  h1.MuiTypography-root { font-size: var(--hl-page-title); }
+  h2.MuiTypography-root { font-size: var(--hl-section-title); }
+  h3.MuiTypography-root { font-size: var(--hl-subtitle); }
+
+  :where(.MuiInputBase-root, .MuiFormControlLabel-label, .MuiButton-root, .MuiTab-root) {
+    font-size: 0.85rem;
+  }
+  .MuiOutlinedInput-root { border-radius: 7px; }
+  .MuiIconButton-root > :is(svg.MuiSvgIcon-root, svg.iconify) {
+    width: 18px;
+    height: 18px;
+  }
+  .MuiIconButton-root:is(:focus-visible, .Mui-focusVisible) {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  /* Keep the table's sticky cells, column sizing and selected-row paint native. */
+  .Mui-ToolbarDropZone + .MuiBox-root { min-height: 40px; }
+  .MuiTableCell-root {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    letter-spacing: -0.008em;
+    font-variant-numeric: tabular-nums;
+  }
+  th.MuiTableCell-head {
+    font-size: 0.77rem;
+    font-weight: 540;
+  }
+  td.MuiTableCell-root :where(.MuiTypography-body1, .MuiLink-root) { font-size: inherit; }
+  td.MuiTableCell-root .MuiLink-root {
+    color: color-mix(in srgb, currentColor 62%, #3884c5);
+    font-weight: 510;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 26%, transparent);
+    text-underline-offset: 3px;
+  }
+  td.MuiTableCell-root .MuiLink-root:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  td.MuiTableCell-root p[aria-label] > svg.iconify { width: 13px; height: 13px; opacity: 0.7; }
+  :is(td, dd) .MuiBox-root[aria-label] > span.MuiTypography-body1 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .MuiTableCell-root .MuiCheckbox-root svg { font-size: 17px; }
+
+  /* The detail panel can be narrow even on a wide screen. Size labels to the panel. */
+  dl.MuiGrid-container:has(> dt + dd) {
+    display: grid;
+    grid-template-columns: clamp(6.25rem, 28%, 10.5rem) minmax(0, 1fr);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  dl.MuiGrid-container > :is(dt, dd).MuiGrid-item {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  dl.MuiGrid-container > dt.MuiGrid-item { font-weight: 500; }
+  dl.MuiGrid-container > dd .MuiTypography-body1 { font-size: inherit; }
+}
+
+/* Headlamp's shared TileChart has a title and a legend marked gutterBottom.
+   The grid selector includes metric tiles that have no chart data yet. */
+#main .MuiGrid-container:has(> .MuiGrid-item > .MuiPaper-outlined .MuiTypography-gutterBottom) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 192px), 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+
+  > .MuiGrid-item { padding: 0; max-width: none; min-width: 0; }
+  > .MuiGrid-item > .MuiPaper-outlined {
+    max-width: none;
+    min-height: 88px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border-color: var(--hl-divider);
+    background: transparent;
+    display: grid;
+    align-content: center;
+  }
+  > .MuiGrid-item > .MuiPaper-outlined > .MuiBox-root {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .MuiBox-root:has(> .MuiTypography-gutterBottom) { min-width: 0; }
+  .MuiTypography-gutterBottom {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .MuiTypography-gutterBottom:has(a), .MuiBox-root:has(> .MuiContainer-root) > .MuiTypography-gutterBottom {
+    font-weight: 580;
+  }
+  .MuiTypography-gutterBottom .MuiLink-root { color: inherit; }
+  .MuiBox-root + p.MuiTypography-gutterBottom {
+    display: block;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .MuiBox-root + p.MuiTypography-gutterBottom:empty::after { content: '—'; opacity: 0.65; }
+  .MuiBox-root + p.MuiTypography-gutterBottom > .MuiBox-root { font-size: 0.75rem; }
+
+  /* Scale the complete interactive chart, including its pointer hit areas. */
+  .MuiBox-root:has(> .MuiBox-root[aria-live] .recharts-pie) { zoom: 0.64; }
+  .recharts-label {
+    /* The chart sets an inline size for its original, larger diameter. */
+    font-size: 19px !important;
+    font-weight: 550;
+  }
+}
+
+#main .MuiGrid-container:has(+ .MuiBox-root .MuiGrid-grid-xs-true > .MuiPaper-outlined) h2 {
+  font-size: var(--hl-page-title);
+}
+#main .MuiGrid-grid-xs-12 ~ .MuiGrid-grid-xs-12 h1 { font-size: var(--hl-section-title); }
+@media (max-width: 600px) {
+  #main .MuiGrid-container:has(> .MuiGrid-item > .MuiPaper-outlined .MuiTypography-gutterBottom) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    > .MuiGrid-item > .MuiPaper-outlined { padding: 10px; }
+  }
+}

@@ -1,0 +1,188 @@
+:root {
+  --hl-font: 'Sidebar Geist', 'Noto Sans JP', 'Noto Sans CJK JP', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, system-ui, sans-serif;
+  --hl-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --hl-page-title: clamp(1.125rem, 1.5vw, 1.25rem);
+  --hl-section-title: 1rem;
+  --hl-subtitle: 0.9375rem;
+  --hl-body: 0.875rem;
+  --hl-control: 0.84375rem;
+  --hl-caption: 0.75rem;
+  --hl-radius: 7px;
+  --hl-surface-radius: 10px;
+}
+
+/* MUI portals (menus, toasts, dialogs and tooltips) live outside #root. */
+html body,
+body :is(.MuiTypography-root, .MuiButtonBase-root, .MuiFormLabel-root, .MuiInputBase-root,
+         .MuiFormHelperText-root, .MuiListSubheader-root, .MuiChip-root, .MuiBadge-badge,
+         .MuiTooltip-tooltip, .MuiAlert-root, .MuiSnackbarContent-root, .MuiTreeItem-label,
+         .notistack-MuiContent):not(pre, code, kbd, samp) {
+  font-family: var(--hl-font);
+}
+body :is(.MuiTypography-h1, .MuiTypography-h2, .MuiTypography-h3, .MuiTypography-h4,
+         .MuiTypography-h5, .MuiTypography-h6) {
+  font-weight: 580;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+}
+body .MuiTypography-h1 { font-size: var(--hl-page-title); }
+body :is(.MuiTypography-h2, .MuiTypography-h3) { font-size: var(--hl-section-title); }
+body :is(.MuiTypography-h4, .MuiTypography-h5, .MuiTypography-h6) { font-size: var(--hl-subtitle); }
+body :is(.MuiTypography-caption, .MuiFormHelperText-root) { font-size: var(--hl-caption); line-height: 1.45; }
+body :is(.MuiBreadcrumbs-root, .MuiStepLabel-label, .MuiAccordionSummary-content) {
+  font: 445 var(--hl-control)/1.5 var(--hl-font);
+}
+body :is(.MuiButtonBase-root, .MuiLink-root, .MuiTreeItem-content, .MuiAutocomplete-option, .react-flow__controls-button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* App bar, keyboard shortcuts, page navigation and the activity tray. */
+body nav.MuiAppBar-root > .MuiToolbar-root { min-height: 52px; }
+body .MuiAppBar-root .MuiOutlinedInput-root { min-height: 34px; }
+body .MuiAppBar-root .MuiOutlinedInput-input { padding-block: 7px; }
+body .MuiAppBar-root .MuiInputAdornment-root { font: 400 var(--hl-caption)/1.4 var(--hl-font); }
+body .MuiAppBar-root .MuiInputAdornment-root .MuiTypography-root { font-size: inherit; }
+body :is(nav, [role="dialog"]) kbd {
+  font: 450 0.72rem/1.2 var(--hl-mono);
+  border-radius: 4px;
+}
+body .MuiAppBar-root kbd.MuiBox-root { min-width: 20px; height: 20px; }
+body :is(.MuiTab-root, .MuiToggleButton-root) {
+  font-size: var(--hl-control);
+  font-weight: 475;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body .MuiTab-root { min-height: 38px; padding: 8px 12px; }
+body .MuiTabs-root { min-height: 38px; }
+body :is(.MuiTab-root, .MuiToggleButton-root).Mui-selected { font-weight: 600; }
+body .MuiTabs-indicator { height: 2px; border-radius: 2px; }
+body [role="complementary"] { font-family: var(--hl-font); }
+body [role="complementary"] .MuiIconButton-root,
+body .MuiAppBar-root .MuiIconButton-root { border-radius: var(--hl-radius); }
+
+/* Buttons preserve the theme's action, warning, disabled and error colors. */
+body :is(.MuiButton-root, .MuiFab-extended, .MuiToggleButton-root) {
+  font-size: var(--hl-control);
+  letter-spacing: -0.006em;
+  text-transform: none;
+  font-weight: 515;
+}
+body .MuiButton-root { border-radius: var(--hl-radius); }
+body .MuiButton-contained { box-shadow: none; }
+body .MuiButtonGroup-root { border-radius: var(--hl-radius); }
+body .MuiButtonGroup-horizontal .MuiButtonGroup-grouped:not(:first-of-type) { border-start-start-radius: 0; border-end-start-radius: 0; }
+body .MuiButtonGroup-horizontal .MuiButtonGroup-grouped:not(:last-of-type) { border-start-end-radius: 0; border-end-end-radius: 0; }
+body .MuiButtonGroup-vertical .MuiButtonGroup-grouped:not(:first-of-type) { border-start-start-radius: 0; border-start-end-radius: 0; }
+body .MuiButtonGroup-vertical .MuiButtonGroup-grouped:not(:last-of-type) { border-end-start-radius: 0; border-end-end-radius: 0; }
+body :is(.MuiIconButton-root, .MuiButton-startIcon, .MuiButton-endIcon, .MuiInputAdornment-root) > svg.iconify {
+  width: 17px;
+  height: 17px;
+}
+body :is(.MuiIconButton-root, .MuiButton-root, .MuiMenuItem-root) svg.iconify [stroke-width] {
+  stroke-width: 1.65;
+}
+body .MuiIconButton-root > svg.MuiSvgIcon-root { font-size: 18px; }
+
+/* Fields, selection controls, lists and anchored pickers. */
+body :is(.MuiInputBase-root, .MuiFormControlLabel-label, .MuiSelect-select) {
+  font-size: var(--hl-control);
+  letter-spacing: 0;
+}
+body .MuiOutlinedInput-root { border-radius: var(--hl-radius); }
+body .MuiInputLabel-root { font-weight: 450; }
+body :is(.MuiInputBase-input, .MuiSelect-select) { font-family: inherit; }
+body .MuiListSubheader-root,
+body .MuiAutocomplete-groupLabel {
+  font: 535 var(--hl-caption)/1.5 var(--hl-font);
+  padding-block: 6px;
+}
+body .MuiMenu-list { padding: 4px; }
+body .MuiMenuItem-root, body .MuiAutocomplete-listbox .MuiAutocomplete-option {
+  min-height: 34px;
+  font: 445 var(--hl-control)/1.45 var(--hl-font);
+  padding-block: 6px;
+}
+body .MuiMenuItem-root { border-radius: 5px; padding-inline: 10px; }
+body .MuiMenuItem-root .MuiListItemText-primary { font-size: inherit; }
+body .MuiMenuItem-root .MuiListItemIcon-root { min-width: 24px; }
+body .MuiMenuItem-root .MuiListItemIcon-root > svg { width: 16px; height: 16px; }
+body :is(.MuiMenu-paper, .MuiPopover-paper, .MuiAutocomplete-paper) {
+  border-radius: var(--hl-surface-radius);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 15%), inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+}
+/* Global search uses a virtual list with a fixed row height. */
+body .MuiPopper-root ul.MuiPaper-root[role="listbox"] {
+  border-radius: var(--hl-surface-radius);
+  overflow: hidden;
+}
+body .MuiPopper-root ul.MuiPaper-root[role="listbox"] [role="option"] {
+  font: 445 var(--hl-control)/1.45 var(--hl-font);
+}
+body .MuiPopper-root ul.MuiPaper-root[role="listbox"] .MuiTypography-caption {
+  font-size: var(--hl-caption);
+}
+body :is(.MuiChip-root, .MuiBadge-badge) { font-size: var(--hl-caption); font-variant-numeric: tabular-nums; }
+body .MuiChip-root { border-radius: 6px; }
+body :is(.MuiStepLabel-label, .MuiTreeItem-label) { font-size: var(--hl-control); }
+body .MuiTreeItem-content { border-radius: 5px; }
+
+/* Dialogs, wizards, cards, empty states and notification surfaces. */
+body .MuiDialog-paper:not(.MuiDialog-paperFullScreen) { border-radius: var(--hl-surface-radius); }
+body .MuiDialogTitle-root,
+body .MuiDialogTitle-root :is(.MuiTypography-h1, .MuiTypography-h2, h1, h2) {
+  /* Headlamp's common DialogTitle also sets these properties inline. */
+  font-size: var(--hl-section-title) !important;
+  font-weight: 580 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.015em;
+}
+body .MuiDialogTitle-root { padding: 18px 20px 12px; }
+body :is(.MuiDialogContentText-root, .MuiDialogContent-root > p, .MuiAlert-message,
+         .MuiSnackbarContent-message, .notistack-MuiContent) {
+  font-size: var(--hl-body);
+  line-height: 1.5;
+}
+body .MuiDialogActions-root { gap: 4px; padding: 12px 18px; }
+body .MuiDialogContent-root { padding-inline: 20px; }
+body [data-details-drawer] { border-start-start-radius: var(--hl-surface-radius); }
+body :is(.MuiCard-root, .MuiAlert-root, .MuiSnackbarContent-root, .notistack-MuiContent) {
+  border-radius: var(--hl-surface-radius);
+}
+body .MuiCardHeader-title { font-size: var(--hl-section-title); font-weight: 565; }
+body .MuiCardHeader-subheader { font-size: var(--hl-control); }
+body .MuiAlertTitle-root { font-size: var(--hl-body); font-weight: 590; }
+body .MuiAlert-icon > svg { width: 18px; height: 18px; }
+body .MuiTooltip-tooltip { border-radius: 5px; font-size: var(--hl-caption); line-height: 1.45; }
+body .MuiLinearProgress-root { border-radius: 4px; }
+
+/* Map and chart annotations share the interface font. Let the renderers own their geometry. */
+body :is(.react-flow, .react-flow__panel, .react-flow__node .label-container,
+         .recharts-text, .recharts-default-tooltip, .recharts-legend-wrapper) {
+  font-family: var(--hl-font);
+}
+body .react-flow__controls { border-radius: var(--hl-radius); }
+body .react-flow__controls-button > svg { max-width: 16px; max-height: 16px; }
+body .recharts-cartesian-axis-tick-value { font-size: var(--hl-caption); }
+body .recharts-default-tooltip { font-size: var(--hl-control); font-variant-numeric: tabular-nums; }
+
+/* Keep code, logs and terminal text on the editor's own monospace grid. */
+body :is(pre, code, samp, textarea[spellcheck="false"][aria-label$=" Code"]) { font-family: var(--hl-mono); }
+body textarea[spellcheck="false"][aria-label$=" Code"] {
+  font-size: var(--hl-control);
+  line-height: 1.55;
+  padding: 10px 12px;
+  border-radius: var(--hl-radius);
+}
+body :is(.SearchTextArea, .search-actions, .search-results) { font-family: var(--hl-font); }
+
+@media (pointer: coarse) {
+  body :is(.MuiMenuItem-root, .MuiAutocomplete-option, .MuiTab-root) { min-height: 44px; }
+  body .MuiAppBar-root .MuiIconButton-root { min-width: 44px; min-height: 44px; }
+}
+@media (forced-colors: active) {
+  body :is(.MuiMenu-paper, .MuiPopover-paper, .MuiAutocomplete-paper, .MuiDialog-paper) {
+    outline: 1px solid CanvasText;
+  }
+}
